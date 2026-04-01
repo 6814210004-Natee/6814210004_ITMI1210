@@ -118,13 +118,13 @@ project-folder
 1. Clone the repository
 
 ```
-git clone https://github.com/6814210004-Natee/shop-management-system.git
+git clone https://github.com/6814210004-Natee/6814210004_ITMI1210.git
 ```
 
 2. Navigate to the project folder
 
 ```
-cd shop-management-system
+cd 6814210004_ITMI1210
 ```
 
 3. Install dependencies
