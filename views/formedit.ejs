@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+        <%= title %>
+    </title>
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+        
+</head>
+
+<body>
+    <%- include('navbar.ejs') %>
+        <div class="container">
+    <div class="row justify-content-center my-4">
+
+        <div class="col-md-6">
+            <div class="card p-4 shadow">
+
+                <h3 class="text-center mb-4">แก้ไขสินค้า</h3>
+
+                <form method="POST" action="/update" enctype="multipart/form-data">
+
+                    <input type="hidden" value="<%= product.id %>" name="id">
+
+                    <div class="mb-3">
+                        <label class="form-label">ชื่อสินค้า</label>
+                        <input type="text" class="form-control" name="name" value="<%= product.name %>">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">ราคา</label>
+                        <input type="text" class="form-control" name="price" value="<%= product.price %>">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">จำนวน</label>
+                        <input type="text" class="form-control" name="quantity" value="<%= product.quantity %>">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">ภาพสินค้า</label>
+                        <input type="file" class="form-control" name="image">
+
+                        <p class="mt-2 text-muted">Current File: <%= product.image %></p>
+
+                        <img src="/images/products/<%= product.image %>"
+                             class="img-thumbnail"
+                             style="max-width:200px;">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">รายละเอียด</label>
+                        <textarea class="form-control" rows="3" name="description"><%= product.description %></textarea>
+                    </div>
+
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-primary">บันทึก</button>
+                        <a href="/manage" class="btn btn-success">ย้อนกลับ</a>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+</body>
+
+</html>

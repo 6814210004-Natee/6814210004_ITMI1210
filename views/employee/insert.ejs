@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Register</title>
+    <link rel="stylesheet" href="/css/style.css">
+    
+        <link rel="stylesheet" href="/css/bootstrap.min.css">
+        <script src="/js/jquery-3.4.1.slim.min.js"></script>
+    <script src="/js/popper.min.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+   
+</head>
+
+<body>
+    <%- include('../navbar.ejs') %>
+    <div class="container" style="width: 50rem;">
+        <h2>Insert a new Employee</h2>
+
+        <% if (typeof error !== "undefined" ) { %>
+            <div id="error-msg" class="alert alert-danger container-fluid">
+                <h5 class="font-danger"><%= error %></h2>
+            </div>
+                <script>
+                    setTimeout(() => {
+                        const message = document.getElementById("error-msg");
+                        if (message) message.remove();
+                    }, 10000);
+                </script>
+            <% } %>
+
+                <form action="/employees/insert" method="POST">
+                    <div class="my-2">
+                        <label>Name:</label>
+                        <input type="text" name="name" required value="<%= old?.name || '' %>">
+                    </div>
+
+                    <div class="my-2">
+                        <label>Email:</label>
+                        <input type="email" name="email" required value="<%= old?.email || '' %>">
+                    </div>
+
+                    <div class="my-2">
+                        <label>Phone:</label>
+                        <input type="text" name="phone" required value="<%= old?.phone || '' %>">
+                    </div>
+
+                    <div class="my-2">
+                        <label>Role:</label>
+                        <select name="role">
+                            <option value="employee" selected>employee</option>
+                            <option value="admin">admin</option>
+                        </select>
+                    </div>
+
+                    <div class="my-2">
+                        <label>Password:</label>
+                        <input type="password" name="password" required>
+                    </div>
+
+                    
+                    <button class="btn-success btn" type="submit" onclick="return confirm('ยืนยันข้อมูลการสมัครสมาชิก')">Register</button>
+                    <a href="/employees/manage" class="btn-danger btn">กลับหน้าจัดการสมาชิก</a>
+                </form>
+
+                <p>Already have an account? <a href="/employees/login">Login</a></p>
+    </div>
+</body>
+
+</html> 

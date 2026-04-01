@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard</title>
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/bootstrap.min.css">
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f6f9;
+}
+
+.container{
+    width:1200px;
+    margin:auto;
+    text-align:center;
+    margin-top:80px;
+}
+
+
+
+.dashboard{
+    display:flex;
+    justify-content:space-between;
+    gap:20px;
+}
+
+.card{
+    flex:1;
+    background:white;
+    padding:40px;
+    border-radius:10px;
+    box-shadow:0 3px 8px rgba(0,0,0,0.1);
+    transition:0.2s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card span{
+    text-decoration:none;
+    font-size:18px;
+    font-weight:bold;
+    color:#333;
+}
+
+a{
+    text-decoration:none;
+}
+
+.icon{
+    font-size:40px;
+    margin-bottom:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <span><h1>Admin Dashboard</h1></span><a class="btn btn-danger" href="/employees/logout">logout</a>
+    <span>Welcome <%= emp.name %>! Role: </span> <span style="color: rgb(0, 124, 97); text-decoration: underline;"><%= emp.role %></span>
+    <a href="/"><h2>go to front page</h2></a>
+
+    <div class="dashboard">
+
+        <div class="card">
+            <a href="/manage" >
+                <div class="icon">📦</div>
+                <span>Manage Products</span>
+            </a>
+        </div>
+        <div class="card">
+            <a href="/analysis">
+                <div class="icon">📦</div>
+                <span>Product Detail Analysis</span>
+            </a>
+        </div>
+        <div class="card">
+            <a href="/sales/all">
+                <div class="icon">📊</div>
+                <span>Sales Report</span>
+            </a>
+        </div>
+
+        
+        
+        <div class="card">
+            <a href="/payments/report">
+                <div class="icon">📊</div>
+                <span>Payment Report</span>
+            </a>
+        </div>
+
+        <div class="card">
+            <a href="/employees/members">
+                <div class="icon">🙍🏻‍♂️</div>
+                <span>Manage Users</span>
+            </a>
+        </div>
+        <% if (emp.role == "admin"){ %>
+            <div class="card">
+                <a href="/employees/manage">
+                    <div class="icon">👨‍💼</div>
+                    <span>Manage Employees</span>
+                </a>
+            </div>
+        <% } %>
+        
+
+
+</div>
+
+</div>
+
+</body>
+</html>

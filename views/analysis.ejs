@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Product Analysis</title>
+<link rel="stylesheet" href="/css/bootstrap.min.css">
+</head>
+
+<body>
+
+<div class="container mt-4">
+
+<h2 class="mb-4">Product Analysis</h2>
+<a class="btn btn-danger mb-3" href="/employees/index">Back</a> 
+<table class="table table-bordered table-striped">
+
+<thead class="table-primary">
+<tr>
+<th>Product</th>
+<th>Price</th>
+<th>Total Sold</th>
+<th>Revenue</th>
+</tr>
+</thead>
+
+<tbody>
+
+<% products.forEach(p => { %>
+
+<tr>
+<td><%= p.name %></td>
+<td>$<%= p.price %></td>
+<td><%= p.totalSold %></td>
+<td>$<%= p.revenue %></td>
+</tr>
+
+<% }) %>
+
+</tbody>
+
+</table>
+
+</div>
+
+</body>
+</html>

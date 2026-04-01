@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title><%= title %></title>
+        <link rel="stylesheet" href="/css/bootstrap.min.css">
+
+        <link rel="stylesheet" href="/css/style.css">
+        
+        </head>
+    <body>
+        
+        <div class="container">
+            <h2>จัดการ Employees</h2>
+            <p>เพิ่ม ลบ แก้ไขข้อมูลในฐานข้อมูล</p>   
+            <input type="text" id="searchInput" class="form-control mb-3" placeholder="🔍 ค้นหาชื่อพนักงาน...">
+            <a href="/employees/insert" class="btn btn-success mb-3">➕ Add New Employees</a>
+            <a href="/employees/index" class="btn btn-danger mb-3">Back to dashboard</a>
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>ชื่อ</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>role</th>
+                        <th>ลบ</th>
+                        <th>แก้ไข</th>
+                    </tr>
+                </thead>
+
+                <tbody id="productTable">
+                    <% Object.values(employees).forEach(function(item){ %>
+                    <tr>
+                        <td class="name" style="white-space: nowrap;"><%= item.name %></td>
+                        <td class="price" style="white-space: nowrap;"><%= item.email %></td>
+                        <td class="description" style="white-space: nowrap;"><%= item.phone %></td>
+                        <td class="name" style="white-space: nowrap;"><%= item.role %></td>
+                        
+
+                        <td><a class="btn btn-danger" href="/employees/delete/<%= item._id %>" onclick="return confirm('คุณต้องการลบข้อมูลหรือไม่')">ลบ</a></td>
+
+                        <td>
+                            <form action="/employees/edit" method="POST">
+                                <input type="hidden" value="<%= item._id %>" name="id">
+                                <button type="submit" class="btn btn-primary">แก้ไข</button>
+                            </form>
+                        </td>
+
+                    </tr>
+                    <% }) %>                    
+                </tbody>
+
+            </table>
+
+            <script>
+                document.getElementById("searchInput").addEventListener("keyup", function () {
+                    let filter = this.value.toLowerCase();
+                    let rows = document.querySelectorAll("#productTable tr");
+
+                    rows.forEach(row => {
+                        let name = row.querySelector(".name").textContent.toLowerCase();
+                        
+                        
+
+                        if (name.includes(filter)) {
+                            row.style.display = "";
+                        } else {
+                            row.style.display = "none";
+                        }
+                    });
+                });
+            </script>
+        </div>
+    </body>
+</html>

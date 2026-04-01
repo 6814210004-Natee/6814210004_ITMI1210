@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<title>Payment Report</title>
+<link rel="stylesheet" href="/css/bootstrap.min.css">
+
+<style>
+
+body{
+    background:#f5f6fa;
+}
+
+.report-card{
+    background:white;
+    border-radius:12px;
+    padding:25px;
+    box-shadow:0 3px 10px rgba(0,0,0,0.1);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+<h2 class="text-center mb-4">Payment Report</h2>
+<a class="btn btn-danger mb-3" href="/employees/index">Back</a> 
+<div class="row justify-content-center">
+
+<div class="col-md-10">
+
+<div class="report-card mb-4">
+
+<form method="GET" action="/payments/report" class="row g-3 justify-content-center align-items-end">
+
+<div class="col-md-3">
+<label class="form-label">Start Date</label>
+<input type="date" name="start" class="form-control">
+</div>
+
+<div class="col-md-3">
+<label class="form-label">End Date</label>
+<input type="date" name="end" class="form-control">
+</div>
+
+<div class="col-md-3 d-flex gap-2">
+
+<a href="/payments/report" class="btn btn-secondary w-50">
+Clear
+</a>
+
+<button class="btn btn-primary w-50">
+Filter
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+<div class="report-card">
+
+<table class="table table-bordered table-striped text-center">
+
+<thead class="table-primary">
+
+<tr>
+<th>Member</th>
+<th>Amount</th>
+<th>Payment Method</th>
+<th>Date</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+<% payments.forEach(p => { %>
+
+<tr>
+<td><%= p.member.name %></td>
+<td>$<%= p.amount.toFixed(2) %></td>
+<td><%= p.method %></td>
+<td><%= p.date.toDateString() %></td>
+</tr>
+
+<% }) %>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

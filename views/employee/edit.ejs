@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+        <%= title %>
+    </title>
+    
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+</head>
+
+<body>
+    <%- include('../navbar.ejs') %>
+        <div class="container">
+    <div class="row justify-content-center my-4">
+
+        <div class="col-md-6">
+            <div class="card p-4 shadow">
+
+                <h3 class="text-center mb-4">แก้ไขพนักงาน</h3>
+
+                <form method="POST" action="/employees/update">
+
+                    <input type="hidden" value="<%= employee.id %>" name="id">
+
+                    <div class="mb-3">
+                        <label class="form-label">ชื่อพนักงาน</label>
+                        <input type="text" class="form-control" name="name" value="<%= employee.name %>">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" name="email" value="<%= employee.email %>">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Phone</label>
+                        <input type="text" class="form-control" name="phone" value="<%= employee.phone %>">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Role</label>
+                        <select name="role" class="form-control">
+                            <option value="employee" <%= employee.role == "employee" ? "selected" : "" %>>Employee</option>
+                            <option value="admin" <%= employee.role == "admin" ? "selected" : "" %>>Admin</option>
+                        </select>
+                    </div>
+
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-primary">บันทึก</button>
+                        <a href="/employees/manage" class="btn btn-success">ย้อนกลับ</a>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+</body>
+
+</html>
